@@ -28,6 +28,7 @@
   height: 1px;
   background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.5), transparent);
   z-index: 1;
+  margin-top: 26px; /* Prevents overflow:hidden from cutting the icon */
 
   .divider-feather {
     position: absolute;
@@ -35,9 +36,9 @@
     left: 50%;
     transform: translate(-50%, -50%);
     background: #0e2018;
-    padding: 0 14px;
-    font-size: 1.4rem;
-    line-height: 1;
+    padding: 6px 14px;
+    font-size: 1.5rem;
+    line-height: 1.2;
     filter: drop-shadow(0 0 10px rgba(0, 200, 150, 0.5));
   }
 }
@@ -62,8 +63,9 @@
   }
 
   @media (max-width: 580px) {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+    column-gap: 20px;
   }
 }
 
@@ -72,8 +74,9 @@
    ============================================================ */
 .footer-brand {
   @media (max-width: 580px) {
-    padding-bottom: 20px;
-    margin-bottom: 0;
+    grid-column: 1 / -1;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
     border-bottom: 1px solid rgba(201, 168, 76, 0.12);
   }
 
@@ -155,12 +158,11 @@
    ============================================================ */
 .footer-col {
   @media (max-width: 580px) {
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    padding: 0;
+    border-bottom: none;
 
     &:last-child {
-      border-bottom: none;
-      padding-bottom: 10px;
+      padding-bottom: 0;
     }
   }
 
@@ -185,7 +187,7 @@
     gap: 2px;
 
     @media (max-width: 580px) {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
     }
 
     li a {

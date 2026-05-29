@@ -62,7 +62,7 @@ import { RouterLink } from '@angular/router';
 
               <div class="ci">
                 <span class="ci-icon">📞</span>
-                <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+                <p><a href="tel:+919752816114">+91 97528 16114</a></p>
               </div>
 
               <div class="ci">

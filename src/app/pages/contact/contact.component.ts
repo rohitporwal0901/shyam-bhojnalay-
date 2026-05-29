@@ -117,7 +117,7 @@ export class ContactComponent {
 
   contactInfo = [
     { icon: '📍', label: 'पता', value: 'No.9, माल गोदान रोड, रेलवे स्टेशन के पास, मंदसौर, मध्य प्रदेश - 458001' },
-    { icon: '📞', label: 'फोन', value: '+91 12345 67890' },
+    { icon: '📞', label: 'फोन', value: '+91 97528 16114' },
     { icon: '⏰', label: 'समय', value: 'सुबह 7 बजे - रात 10 बजे (सभी दिन)' },
     { icon: '👨‍💼', label: 'स्वामी', value: 'योगेश धानोतिया' },
   ];

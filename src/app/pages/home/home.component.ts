@@ -157,7 +157,7 @@ import { MENU_DATA, MenuItem } from '../../services/firebase.service';
           <span class="addr-icon">📞</span>
           <div>
             <h4>संपर्क करें</h4>
-            <p><a href="tel:+911234567890">+91 12345 67890</a></p>
+            <p><a href="tel:+919752816114">+91 97528 16114</a></p>
           </div>
         </div>
         <div class="address-divider"></div>
