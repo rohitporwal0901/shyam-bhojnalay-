@@ -1,0 +1,294 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(13, 34, 24, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    background: rgba(10, 25, 18, 0.98);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    border-bottom-color: rgba(201, 168, 76, 0.35);
+  }
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+/* ===== MOR PANKH LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.03);
+
+    .mor-pankh {
+      animation: peacock-spin 0.6s ease;
+    }
+  }
+
+  .logo-icon {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .mor-pankh {
+      font-size: 2.1rem;
+      filter: drop-shadow(0 0 8px rgba(0, 180, 140, 0.6));
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-glow {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, rgba(0, 180, 140, 0.25), transparent 70%);
+      border-radius: 50%;
+      animation: pulse-glow 2.5s ease-in-out infinite;
+    }
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .logo-name {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #C9A84C;
+    text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+    letter-spacing: 0.3px;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.3px;
+    font-family: 'Tiro Devanagari Hindi', serif;
+  }
+}
+
+@keyframes peacock-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-15deg) scale(1.2); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+
+  li a {
+    display: block;
+    padding: 8px 13px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.92rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: #C9A84C;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    &:hover {
+      color: #C9A84C;
+      background: rgba(201, 168, 76, 0.08);
+
+      &::after { width: 60%; }
+    }
+
+    &.active {
+      color: #C9A84C;
+
+      &::after { width: 60%; }
+    }
+  }
+
+  .book-btn a.btn-book {
+    background: linear-gradient(135deg, #C9A84C, #8B6914);
+    color: white !important;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+    letter-spacing: 0.3px;
+
+    &::after { display: none; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 168, 76, 0.45);
+      background: linear-gradient(135deg, #E8C97A, #C9A84C) !important;
+    }
+  }
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #C9A84C;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  &.open {
+    background: rgba(201, 168, 76, 0.1);
+
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  &:hover {
+    background: rgba(201, 168, 76, 0.12);
+    border-color: rgba(201, 168, 76, 0.6);
+  }
+}
+
+/* ===== OVERLAY ===== */
+.nav-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+  .nav-overlay { display: block; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 72%;
+    max-width: 300px;
+    height: 100vh;
+    background: #0a1912;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 76px 16px 40px;
+    z-index: 1001;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    border-left: 1px solid rgba(201, 168, 76, 0.15);
+
+    &::before {
+      content: '🦚 श्याम भोजनालय';
+      position: absolute;
+      top: 18px;
+      left: 16px;
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 0.95rem;
+      color: #C9A84C;
+      font-weight: 700;
+    }
+
+    &.open { right: 0; }
+
+    li {
+      width: 100%;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+
+      a {
+        padding: 15px 12px;
+        font-size: 1.05rem;
+        border-radius: 0;
+        border-bottom: none;
+
+        &::after { display: none; }
+
+        &:hover {
+          background: rgba(201, 168, 76, 0.07);
+          padding-left: 20px;
+        }
+      }
+    }
+
+    .book-btn {
+      margin-top: 20px;
+      border-bottom: none;
+
+      a.btn-book {
+        display: block;
+        text-align: center;
+        border-radius: 50px !important;
+        padding: 13px 20px !important;
+        margin: 0 4px;
+      }
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .logo-sub { display: none; }
+  .logo-name { font-size: 1.05rem; }
+  .logo-icon { width: 38px; height: 38px; .mor-pankh { font-size: 1.8rem; } }
+}

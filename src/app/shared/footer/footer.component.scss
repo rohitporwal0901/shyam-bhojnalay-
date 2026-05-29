@@ -1,0 +1,296 @@
+/* ============================================================
+   FOOTER — Web & Mobile
+   ============================================================ */
+
+.footer {
+  background: linear-gradient(180deg, #0e2018 0%, #070f0c 100%);
+  color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+
+  /* Subtle Mor Pankh BG */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/mor-pankh-bg.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* ===== GOLD DIVIDER ===== */
+.footer-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.5), transparent);
+  z-index: 1;
+
+  .divider-feather {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #0e2018;
+    padding: 0 14px;
+    font-size: 1.4rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(0, 200, 150, 0.5));
+  }
+}
+
+/* ===== MAIN CONTENT ===== */
+.footer-main {
+  padding: 40px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== GRID ===== */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.3fr;
+  gap: 36px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ============================================================
+   BRAND SECTION
+   ============================================================ */
+.footer-brand {
+  @media (max-width: 580px) {
+    padding-bottom: 20px;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    .peacock-logo {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(0, 180, 140, 0.6));
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+
+      h3 {
+        font-family: 'Tiro Devanagari Hindi', serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #C9A84C;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .brand-sub {
+        font-family: 'Tiro Devanagari Hindi', serif;
+        font-size: 0.62rem;
+        color: rgba(255, 255, 255, 0.42);
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .brand-desc {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(201, 168, 76, 0.07);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        background: rgba(201, 168, 76, 0.2);
+        border-color: #C9A84C;
+        transform: translateY(-3px);
+      }
+    }
+  }
+}
+
+/* ============================================================
+   FOOTER COLUMNS (Links + Contact)
+   ============================================================ */
+.footer-col {
+  @media (max-width: 580px) {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 10px;
+    }
+  }
+
+  h4 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #C9A84C;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Quick Links list */
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+
+    @media (max-width: 580px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 0;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 0.86rem;
+      transition: all 0.25s ease;
+
+      &::before {
+        content: '›';
+        color: #C9A84C;
+        font-size: 1rem;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+
+      &:hover {
+        color: #C9A84C;
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+/* ============================================================
+   CONTACT ITEMS — Fixed Icon + Text Layout
+   ============================================================ */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each contact row: icon left, text right */
+.ci {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  .ci-icon {
+    /* Fixed size so emoji never gets clipped */
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    font-size: 1rem;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  p {
+    flex: 1;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.6;
+    margin: 0;
+    word-break: break-word;
+
+    a {
+      color: rgba(255, 255, 255, 0.62);
+      text-decoration: none;
+      transition: color 0.25s;
+
+      &:hover { color: #C9A84C; }
+    }
+  }
+}
+
+/* ============================================================
+   BOTTOM BAR
+   ============================================================ */
+.footer-bottom {
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+  padding: 13px 0;
+  position: relative;
+  z-index: 1;
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    @media (max-width: 580px) {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    span {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .made-with {
+      color: rgba(201, 168, 76, 0.55);
+    }
+  }
+}

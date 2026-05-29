@@ -1,0 +1,869 @@
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Food Background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/food-hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: hero-zoom 20s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.0) translateX(0); }
+  to   { transform: scale(1.06) translateX(-10px); }
+}
+
+/* Gradient overlay - heavier on left for text */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg,
+      rgba(5, 18, 10, 0.94) 0%,
+      rgba(10, 28, 18, 0.88) 35%,
+      rgba(13, 34, 24, 0.65) 60%,
+      rgba(5, 15, 10, 0.50) 100%
+    );
+  z-index: 1;
+}
+
+/* Mor Pankh pattern */
+.hero-pankh {
+  position: absolute;
+  inset: 0;
+  background-image: url('/mor-pankh-bg.png');
+  background-size: 600px;
+  opacity: 0.04;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 88px;
+  padding-bottom: 70px;
+  min-height: 100vh;
+}
+
+/* ---- Left: Text Content ---- */
+.hero-content {
+  animation: fadeInUp 0.9s ease both;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  border-radius: 50px;
+  color: #C9A84C;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+
+  .pankh-icon {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 8px rgba(0, 200, 150, 0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  line-height: 1.15;
+
+  .title-small {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .title-main {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .title-gold {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #E8C97A 0%, #C9A84C 50%, #F5D97E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 12px rgba(201, 168, 76, 0.4));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hero-desc {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.85;
+  margin-bottom: 22px;
+  max-width: 480px;
+}
+
+.hero-highlights {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+
+  .highlight-tag {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: rgba(201, 168, 76, 0.4);
+      color: #C9A84C;
+    }
+  }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  align-items: center;
+
+  .hero-btn {
+    font-size: 1rem;
+    padding: 14px 30px;
+    box-shadow: 0 6px 24px rgba(201, 168, 76, 0.4);
+  }
+
+  .btn-glass-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(201, 168, 76, 0.18);
+      border-color: #C9A84C;
+      color: #C9A84C;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Stats */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  width: fit-content;
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #C9A84C;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.3;
+    }
+  }
+
+  .stat-divider {
+    font-size: 0.9rem;
+    filter: drop-shadow(0 0 5px rgba(0, 200, 150, 0.5));
+    opacity: 0.7;
+  }
+}
+
+/* ---- Right: Food Visual ---- */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInUp 1s ease 0.3s both;
+}
+
+.food-showcase {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 1100px) {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+.food-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+
+  &.food-ring-outer {
+    width: 100%;
+    height: 100%;
+    animation: spin 25s linear infinite;
+    border-style: dashed;
+  }
+
+  &.food-ring-middle {
+    width: 85%;
+    height: 85%;
+    animation: spin 20s linear infinite reverse;
+    border-color: rgba(0, 180, 140, 0.2);
+  }
+}
+
+.food-img-wrap {
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(201, 168, 76, 0.5);
+  box-shadow:
+    0 0 0 8px rgba(201, 168, 76, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(201, 168, 76, 0.2);
+  animation: float 5s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+
+  .food-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+
+    &:hover { transform: scale(1.05); }
+  }
+}
+
+/* Floating food labels */
+.food-badge {
+  position: absolute;
+  background: rgba(13, 34, 24, 0.85);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 7px 13px;
+  border-radius: 50px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.78rem;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+
+  &.top-left    { top: 8%;  left: -5%; animation: float 3.5s ease-in-out infinite; }
+  &.top-right   { top: 12%; right: -5%; animation: float 4s ease-in-out infinite 0.5s; }
+  &.bottom-left { bottom: 12%; left: -8%; animation: float 3s ease-in-out infinite 1s; }
+  &.bottom-right{ bottom: 8%;  right: -5%; animation: float 4.5s ease-in-out infinite 1.5s; }
+}
+
+/* Scroll hint */
+.hero-scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, #C9A84C);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  span {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+  }
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; height: 30px; }
+  50%       { opacity: 1; height: 50px; }
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee-strip {
+  background: linear-gradient(90deg, #0D2218, #1A3A2A, #0D2218);
+  padding: 13px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.marquee-inner {
+  display: flex;
+  gap: 40px;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+
+  span {
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 0.88rem;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================
+   FEATURES
+   ============================================ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+
+  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 500px) { grid-template-columns: 1fr; }
+}
+
+.feature-card {
+  background: white;
+  border-radius: 18px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease both;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #007A6C, #C9A84C, #007A6C);
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 48px rgba(201, 168, 76, 0.14);
+    border-color: rgba(201, 168, 76, 0.25);
+
+    &::after { transform: scaleX(1); }
+  }
+
+  .feature-icon {
+    font-size: 2.8rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  h3 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #1A3A2A;
+    font-size: 1.08rem;
+    margin-bottom: 9px;
+  }
+
+  p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #6B5A3A;
+    font-size: 0.87rem;
+    line-height: 1.65;
+  }
+}
+
+/* ============================================
+   SPECIALS SECTION
+   ============================================ */
+.specials-section {
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.specials-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1a10, #1A3A2A, #0a1a10);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/mor-pankh-bg.png');
+    background-size: cover;
+    opacity: 0.07;
+  }
+}
+
+.specials-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.specials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+}
+
+.special-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(201, 168, 76, 0.07);
+    border-color: rgba(201, 168, 76, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .special-icon {
+    font-size: 2.6rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .special-body {
+    flex: 1;
+
+    .veg-dot {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #4CAF50;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+
+      &::after {
+        content: '';
+        width: 5px;
+        height: 5px;
+        background: #4CAF50;
+        border-radius: 50%;
+      }
+    }
+
+    h3 {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .special-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .price {
+        color: #C9A84C;
+        font-size: 1.1rem;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .order-link {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.82rem;
+        font-family: 'Tiro Devanagari Hindi', serif;
+        text-decoration: none;
+        transition: color 0.25s;
+
+        &:hover { color: #C9A84C; }
+      }
+    }
+  }
+}
+
+.specials-cta {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ============================================
+   ADDRESS BANNER
+   ============================================ */
+.address-banner {
+  background: white;
+  border-top: 2px solid rgba(201, 168, 76, 0.15);
+  border-bottom: 2px solid rgba(201, 168, 76, 0.15);
+  padding: 28px 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.address-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.address-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 180px;
+
+  .addr-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(201, 168, 76, 0.3));
+  }
+
+  h4 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #C9A84C;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #1A3A2A;
+    font-size: 0.88rem;
+    line-height: 1.55;
+
+    a {
+      color: #1A3A2A;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.25s;
+
+      &:hover { color: #C9A84C; }
+    }
+  }
+}
+
+.address-divider {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, rgba(201, 168, 76, 0.3), transparent);
+  flex-shrink: 0;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.testimonial-card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+
+  .quote-mark {
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    font-size: 5rem;
+    color: rgba(201, 168, 76, 0.1);
+    font-family: Georgia, serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 44px rgba(201, 168, 76, 0.12);
+    border-color: rgba(201, 168, 76, 0.25);
+  }
+
+  .stars { font-size: 0.95rem; margin-bottom: 12px; }
+
+  .t-text {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #1A1A1A;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .t-avatar {
+      font-size: 1.8rem;
+      width: 42px;
+      height: 42px;
+      background: rgba(201, 168, 76, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    strong {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      color: #1A3A2A;
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    small { color: #6B5A3A; font-size: 0.76rem; }
+  }
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta-section {
+  padding: 90px 0;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1910, #1A3A2A);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/mor-pankh-bg.png');
+    background-size: cover;
+    opacity: 0.08;
+  }
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+
+  .cta-peacock {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 16px rgba(0, 200, 150, 0.6));
+    animation: float 3.5s ease-in-out infinite;
+  }
+
+  h2 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: #C9A84C;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    margin-bottom: 14px;
+    text-shadow: 0 2px 20px rgba(201, 168, 76, 0.3);
+  }
+
+  p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-glass-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: #C9A84C;
+      color: #C9A84C;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 100px;
+    padding-bottom: 60px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .hero-content {
+    .hero-badge { margin: 0 auto 20px; }
+    .hero-desc { margin: 0 auto 20px; }
+    .hero-highlights { justify-content: center; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { margin: 0 auto; }
+    .title-gold, .title-main { font-size: 2.6rem; }
+  }
+
+  .hero-visual {
+    order: -1;
+
+    .food-showcase {
+      width: 280px;
+      height: 280px;
+    }
+  }
+}
+
+@media (max-width: 550px) {
+  .hero-content {
+    .title-main { font-size: 2.2rem; }
+    .title-gold  { font-size: 2.4rem; }
+  }
+
+  .food-showcase { width: 240px; height: 240px; }
+  .food-badge { display: none; }
+}

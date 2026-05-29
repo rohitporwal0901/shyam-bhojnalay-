@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --dark-green: #1A3A2A;
+  --deep-green: #0D2218;
+  --peacock-teal: #007A6C;
+  --peacock-blue: #005F73;
+  --cream: #FFF8ED;
+  --warm-cream: #F5E6C8;
+  --text-dark: #1A1A1A;
+  --text-muted: #6B5A3A;
+  --shadow: rgba(0,0,0,0.15);
+  --shadow-gold: rgba(201,168,76,0.3);
+  --border-gold: rgba(201,168,76,0.3);
+  --font-hindi: 'Tiro Devanagari Hindi', serif;
+  --font-body: 'Poppins', sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-hindi);
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== GLOBAL MOR PANKH BACKGROUND ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/mor-pankh-bg.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--gold), var(--peacock-teal));
+  border-radius: 3px;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-hindi);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+
+  .ornament {
+    color: var(--gold);
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    color: var(--dark-green);
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .title-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    &::before, &::after {
+      content: '';
+      width: 70px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    &::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    span { color: var(--gold); font-size: 1.2rem; }
+  }
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: var(--font-hindi);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 18px var(--shadow-gold);
+  letter-spacing: 0.3px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px var(--shadow-gold);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+
+  &:active { transform: translateY(0); }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: var(--font-hindi);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--gold);
+    color: white;
+    transform: translateY(-2px);
+  }
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+}
+
+/* ===== VEG BADGE ===== */
+.veg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #2e7d32;
+  border-radius: 3px;
+
+  &::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #2e7d32;
+    border-radius: 50%;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== GOLDEN DIVIDER ===== */
+.gold-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 40px 0;
+}
+
+/* ===== SECTION PADDING ===== */
+.section { padding: 75px 0; }
+
+/* ===== PATTERN BG ===== */
+.pattern-bg {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/mor-pankh-bg.png');
+    background-size: 400px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * { position: relative; z-index: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .section { padding: 50px 0; }
+  .section-title h2 { font-size: 1.75rem; }
+  .container { padding: 0 16px; }
+}
